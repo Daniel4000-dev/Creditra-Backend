@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsx watch src/index.ts",
+    "build": "node init && tsc",
+    "start": "node init && node dist/index.js",
+    "dev": "node init && tsx watch src/index.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint 'src/**/*.ts' --max-warnings=0",
     "lint:fix": "eslint 'src/**/*.ts' --fix",
@@ -15,7 +15,7 @@
     "test:coverage": "vitest run --coverage",
     "db:migrate": "tsx src/db/migrate-cli.ts",
     "db:validate": "tsx src/db/validate-cli.ts",
-    "validate:spec": "node --input-type=module <<< \"import fs from 'fs'; import yaml from 'yaml'; yaml.parse(fs.readFileSync('src/openapi.yaml','utf8')); console.log('✅ OpenAPI spec valid');\""
+    "validate:spec": "node --input-type=module <<< \"import fs from 'fs'; import yaml from 'yaml'; yaml.parse(fs.readFileSync('src/openapi.yaml','utf8')); console.log('\u2705 OpenAPI spec valid');\""
   },
   "dependencies": {
     "cors": "^2.8.5",
